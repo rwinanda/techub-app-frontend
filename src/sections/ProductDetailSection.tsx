@@ -13,6 +13,9 @@ export default function ProductDetailSection() {
             { id: "storage", label: "Storage", options: ["128 GB", "256 GB", "320 GB", "512 GB"] },
             { id: "color", label: "Color", options: ["Black", "Silver", "Blue"] },
         ],
+        items: [
+            "images", "images2", "image3", "images4", "images5"
+        ]
     }
 
     return (
@@ -20,7 +23,7 @@ export default function ProductDetailSection() {
             <Breadcrumb />
             <div className="flex flex-col gap-4">
                 <div className="flex flex-col md:flex-row gap-4 border border-red-100">
-                    <ProductGallery />
+                    <ProductGallery items={product.items}/>
                     <ProductInfo product={product} />
                 </div>
                 <div className="flex flex-col border border-red-100">
