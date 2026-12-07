@@ -14,7 +14,7 @@ export default function ProductDetailSection() {
             { id: "color", label: "Color", options: ["Black", "Silver", "Blue"] },
         ],
         items: [
-            "images", "images2", "image3", "images4", "images5"
+            "images", "images2", "image3", "images4", "images5", "images6"
         ]
     }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Icon } from "@iconify/react";
+import IconButton from "@/atoms/IconButton";
 import { useState } from "react";
 
 const VISIBLE_COUNTS = 4;
@@ -11,9 +11,6 @@ export default function ProductGallery({ items }: { items: string[] }) {
     const [start, setStart] = useState(0);
     const [focus, setFocused] = useState<number | null>(null);
     const [pics, setPics] = useState(items[0])
-
-    const hasOverflow = items.length > VISIBLE_COUNTS;
-    const visibleItems = items.slice(start, start + VISIBLE_COUNTS);
 
     const canPrev = start > 0;
     const canNext = start + VISIBLE_COUNTS < items.length;
@@ -47,17 +44,10 @@ export default function ProductGallery({ items }: { items: string[] }) {
                     {pics}
                 </div>
             </button>
-            <div className="flex items-center ">
-                {hasOverflow && (
-                    <button
-                        className={`${!canPrev && 'invisible hidden'} cursor-pointer`}
-                        onClick={handlePrev}
-                    >
-                        <Icon icon="akar-icons:chevron-left" />
-                    </button>
-                )}
 
-                <div className="flex-1 overflow-hidden">
+            {/* Horizontal List */}
+            <div className="relative">
+                <div className="overflow-hidden rounded-lg">
                     <div
                         className="flex gap-4 transition-transform duration-300"
                         style={{
@@ -81,15 +71,27 @@ export default function ProductGallery({ items }: { items: string[] }) {
                         ))}
                     </div>
                 </div>
+                
+                {/* Left and Right Navigation */}
+                <IconButton
+                    icon="akar-icons:chevron-left"
+                    label="Prev"
+                    color="white"
+                    className={`
+                        absolute top-1/2 -translate-y-1/2 left-0 w-5 h-10 flex items-center justify-center rounded-r-lg bg-gray-600 transition-opacity duration-200 cursor-pointer ${canPrev ? "opacity-100" : "opacity-0 pointer-events-none"}
+                    `}
+                    onClick={handlePrev}
+                />
 
-                {hasOverflow && (
-                    <button
-                        className={`${!canNext && 'invisible hidden'} cursor-pointer`}
-                        onClick={handleNext}
-                    >
-                        <Icon icon="akar-icons:chevron-right" />
-                    </button>
-                )}
+                <IconButton
+                    icon="akar-icons:chevron-right"
+                    label="Next"
+                    color="white"
+                    className={`
+                        absolute top-1/2 -translate-y-1/2 right-0 w-5 h-10 flex items-center justify-center rounded-l-lg transition-opacity duration-200 cursor-pointer bg-gray-600 ${canNext ? "opacity-100" : "opacity-0 pointer-events-none"}
+                    `}
+                    onClick={handleNext}
+                />
             </div>
         </div>
     )
