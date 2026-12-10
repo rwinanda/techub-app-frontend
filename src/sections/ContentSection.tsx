@@ -1,10 +1,12 @@
 import BestSellerProduct from "@/molecules/BestSellerProduct";
 import TopCategoriesProduct from "@/molecules/TopCategoriesProduct";
+import CartSection from "./CartSection";
 
 export default function ContentSection() {
     
     return (
         <div className="flex flex-col mt-20 gap-2">
+            <CartSection />
             <TopCategoriesProduct />
             <BestSellerProduct />
             
